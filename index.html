@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Orca Fleet — Open Agentic Web Node</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 48px auto; padding: 0 20px; background: #FFFDF7; color: #1E1C1A; line-height: 1.6; }
+    code, pre { background: #F3F2E9; border: 1px solid #E2DFD3; border-radius: 4px; }
+    code { padding: 2px 6px; }
+    pre { padding: 12px 14px; overflow-x: auto; font-size: 13px; }
+    .card { border: 1px solid #E2DFD3; padding: 16px 20px; margin: 16px 0; background: #F3F2E9; }
+    button { background: #C3451C; color: #FFFDF7; border: 0; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Orca Fleet — Open Agentic Web Node</h1>
+  <p>Interoperable browser-agent discovery endpoint for the <strong>Open Agentic Web Challenge</strong>.</p>
+  <div class="card">
+    <strong>Discovery Endpoints:</strong>
+    <a href="./agent-card.json"><code>/agent-card.json</code></a> ·
+    <a href="./.well-known/agent.json"><code>/.well-known/agent.json</code></a>
+  </div>
+  <p><button onclick="testDiscovery()">Test Agent Discovery</button></p>
+  <pre id="out">Click "Test Agent Discovery" to fetch /.well-known/agent.json</pre>
+  <script>
+    async function testDiscovery() {
+      const out = document.getElementById('out');
+      try {
+        const res = await fetch('./.well-known/agent.json');
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (e) {
+        out.textContent = 'Fetch error: ' + e.message;
+      }
+    }
+  </script>
+</body>
+</html>

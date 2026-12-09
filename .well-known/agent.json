@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1.0",
+  "name": "orca-fleet-agent",
+  "description": "Open Agentic Web node exposing Orca 5-node cloud & local browser automation capabilities.",
+  "url": "https://github.com/tomyiyi/orca-agentic-web-demo",
+  "capabilities": ["web-navigation", "multi-agent-dispatch", "cloud-keepalive"],
+  "endpoints": {
+    "status": "/agent-card.json",
+    "well_known": "/.well-known/agent.json",
+    "ui": "/index.html"
+  }
+}
